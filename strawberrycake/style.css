@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+  
+    font-family: "Poppins";
+    height:  100vh;
+    display: flex;
+    background-color:#F7E4E6;
+    justify-content: center;
+    align-items: center;}
+
+.book {
+    position: relative;
+    width: 550px;
+    height: 700px;
+    transition: transform 0.5s;
+   
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+}
+
+.front,
+.back {
+    background-color: white;
+    position:  absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    transition: transform 0.5s;
+  
+}
+
+.front {
+    z-index: 1;
+    backface-visibility: hidden;
+    corner-shape: round;
+    border-radius: 0% 5%  5% 0%;
+    border-left: 3px solid #F4ADB3;
+    overflow: hidden;
+    
+}
+.back {z-index: 0;
+    corner-shape: round;
+    border-radius: 0% 5%  5% 0%;
+    overflow: hidden;}         
+
+.front-cont,
+.back-cont {
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+.back-cont {
+    transform: rotateY(180deg);
+}
+
+.next .front,
+.next .back {
+    transform: rotateY(-180deg);
+}
+
+
+/* Controller Buttons */
+button {
+    background: transparent;
+    border:  transparent;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.5s;}
+
+button:focus {
+    outline: none;
+}
+
+button:hover i {
+    color: #636363;
+}
+
+
+#p1 {z-index: 7;}
+#p2 {z-index: 6;}
+#p3 {z-index: 5;}
+#p4 {z-index: 4;}
+#p5 {z-index: 3;}
+#p6 {z-index: 2;}
+#p7 {z-index: 1;}
+
+.imgbtn {width: 80px;
+height: 190px;}
+
+.strawberry{
+    position:absolute;
+    font-size:22px;
+    animation:float 5s infinite ease-in-out;
+    opacity:0.85;
+     z-index: -1;
+  }
+
+@keyframes float{
+    0%,100%{
+      transform:translateY(0px);
+    }
+    50%{
+      transform:translateY(-8px);
+    }
+}
+
+
+
+#musicplayer{
+    font-family: "Poppins";
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100%;
+}
+
+.player{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:transparent;
+    padding:20px;
+    position:relative;
+    z-index:9999;
+}
+
+.player-page{
+    background:#F4D1D8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    corner-shape: round;
+    border-radius: 5% 0%  0% 5%;
+}
+
+.cover{
+    width:70%;
+    max-width:350px;
+    border:none;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:none;
+    corner-shape: round;
+    border-radius: 5%;
+}
+
+.info{
+    text-align:center;
+    margin-top:25px;
+}
+
+.info h2{
+    font-size:20px;
+    font-weight:600;
+    color:#bd7084;
+}
+
+.info p{
+    font-size:14px;
+    opacity:0.7;
+     color:#77414e;
+}
+
+#progress{
+    width:80%;
+    margin-top:25px;
+    -webkit-appearance:none;
+    appearance:none;
+    height:6px;
+    border-radius:999px;
+    background:#F8E7EB;
+    cursor:pointer;
+    outline:none;
+}
+
+#progress::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#EC799A;
+    cursor:pointer;
+    margin-top:-3px;
+}
+
+.player *{
+    pointer-events: auto;
+}
+
+.controls{
+    display:flex;
+    gap:35px;
+    margin-top:30px;
+    align-items:center;
+}
+
+.controls button{
+    font-size:28px;
+    border:none;
+    background:none;
+    color:#F6EED9;
+}
+
+.icon-btn img{
+    width:50px;
+    height:50px;
+}
+
+.play{
+    background:none;
+    border:none;
+}
+
+.play img{
+    width:50px;
+    height:50px;
+}
+
+.playlist-page{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:30px;
+    overflow:hidden;
+    background:
+    rgba(255,255,255,.6)
+    url("./img/flowers.png");
+    background-size:250px;
+}
+
+.playlist-page h2{
+    text-align:center;
+    color:#DE96A4;
+    margin-bottom:20px;
+}
+
+#playlist{
+    list-style:none;
+    padding:0;
+    margin-top:15px;
+    margin-top:30px;
+    overflow-y:auto;
+    flex:1;
+    scrollbar-width:none;
+}
+
+#playlist::-webkit-scrollbar{
+    display:none;
+}
+
+.song-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:15px;
+    background:#F4D1D8;
+    cursor:pointer;
+    transition:.3s;
+    margin-left: 13%;
+    width:100%;
+    max-width:420px;
+}
+
+.song-item.active .song-title,
+.song-item.active .song-artist,
+.song-item.active .song-duration{
+    color:#bd7084;
+}
+
+.song-item img{
+    width:55px;
+    height:55px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.playlist-title{
+    text-align:center;
+    width:100%;
+    margin-bottom:20px;
+
+    color:#DE96A4;
+    font-size:18px;
+    font-weight:600;
+}
+
+.now-playing{
+    text-align:center;
+    color:#DE96A4;
+    font-size:14px;
+    margin-bottom:0;
+}
+
+.playlist-cover{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:12px;
+    flex-shrink:0;
+}
+
+.song-details{
+    flex:1;
+}
+
+.song-title{
+    font-size:18px;
+    font-weight:600;
+    color:#77414e;
+}
+
+.song-artist{
+    font-size:14px;
+    color:#77414e;
+    opacity:.7;
+}
+
+.song-duration{
+    font-size:12px;
+    color:#77414e;
+}
+
+#f2{
+    background-image: url("./img/f2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#b2{
+    background-image: url("./img/b2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat; 
+    corner-shape: round;
+    overflow:hidden;
+}
+
+#f3{
+    background-image: url("./img/f3.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#b3{
+    background-image: url("./img/b3.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#f4{
+    background-image: url("./img/f4.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#b4{
+    background-image: url("./img/b4.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#f5{
+    background-image: url("./img/f5.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#b5{
+    background-image: url("./img/b5.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#f6{
+    background-image: url("./img/f6.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#b6{
+    background-image: url("./img/b6.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#f7{
+    background-image: url("./img/f7.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#b7{
+    background-image: url("./img/flowerbg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
